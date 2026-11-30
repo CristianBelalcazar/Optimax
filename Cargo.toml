@@ -1,0 +1,20 @@
+﻿[package]
+name = "optimax"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Diagnostics_ToolHelp", "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_Security", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_Com"] }
+eframe = "0.29"
+tray-icon = "0.19"
+winreg = "0.52"
+sysinfo = "0.32"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
